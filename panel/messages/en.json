@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "title": "Admin panel"
+  },
+  "common": {
+    "loading": "Loading…",
+    "loadMore": "Load more"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "users": "Users",
+    "profile": "Profile",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…"
+  },
+  "status": {
+    "invited": "Invited",
+    "active": "Active",
+    "disabled": "Disabled"
+  },
+  "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "forgot": "Forgot your password?",
+    "passwordSet": "Your password is set. Sign in with it.",
+    "passwordChanged": "Your password is changed. Sign in with the new one."
+  },
+  "forgot": {
+    "title": "Reset your password",
+    "intro": "Enter your email. If it belongs to an account, a reset link is on its way. The link works for one hour.",
+    "email": "Email",
+    "submit": "Send the link",
+    "submitting": "Sending…",
+    "sent": "Check your inbox. If the address has an account, the link is there within a few minutes.",
+    "back": "Back to sign in"
+  },
+  "setPassword": {
+    "title": "Set your password",
+    "intro": "Choose a password of 12 to 72 characters.",
+    "password": "New password",
+    "confirm": "Repeat the password",
+    "submit": "Set the password",
+    "submitting": "Saving…",
+    "missingToken": "This link is incomplete. Open the link from your email again, or ask for a new one.",
+    "newLink": "Ask for a new link"
+  },
+  "home": {
+    "title": "Home",
+    "welcome": "Welcome, {name}",
+    "intro": "Use the menu to open the sections your account can reach.",
+    "permissions": "Your permissions",
+    "noPermissions": "Your account has no permissions yet. Ask an administrator for a role."
+  },
+  "profile": {
+    "title": "Profile",
+    "account": "Account",
+    "name": "Name",
+    "email": "Email",
+    "changePassword": "Change password",
+    "changeIntro": "Every session ends after the change, this one too. You sign in again with the new password.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat the new password",
+    "submit": "Change password",
+    "submitting": "Changing…"
+  },
+  "users": {
+    "title": "Users",
+    "invite": "Invite a user",
+    "empty": "No users yet.",
+    "name": "Name",
+    "email": "Email",
+    "status": "Status",
+    "superuser": "Superuser",
+    "loadingMore": "Loading…"
+  },
+  "userDetail": {
+    "back": "All users",
+    "details": "Details",
+    "name": "Name",
+    "email": "Email",
+    "status": "Status",
+    "createdAt": "Created",
+    "superuser": "This account is a superuser. Only another superuser can change it.",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "saved": "Changes saved.",
+    "roles": "Roles",
+    "rolesIntro": "A role grants a set of permissions. The change ends the user's sessions.",
+    "rolesSave": "Save roles",
+    "rolesSaved": "Roles saved.",
+    "noRoles": "No roles are defined.",
+    "invitation": "Invitation",
+    "invitationIntro": "This user has not set a password yet.",
+    "resend": "Send the invitation again",
+    "resending": "Sending…",
+    "resent": "A new invitation is on its way."
+  },
+  "invite": {
+    "title": "Invite a user",
+    "intro": "The user gets an email with a link to set a password. The link works for one hour.",
+    "name": "Name",
+    "email": "Email",
+    "submit": "Send the invitation",
+    "submitting": "Sending…"
+  },
+  "forbidden": {
+    "title": "No access",
+    "body": "Your account does not have permission to open this page.",
+    "home": "Go to the home page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you asked for does not exist.",
+    "home": "Go to the home page"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "body": "The page could not be loaded. Try again; if it fails again, give this reference to an administrator.",
+    "reference": "Reference: {id}",
+    "retry": "Try again"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "mismatch": "The passwords do not match."
+  },
+  "apiErrors": {
+    "OK": "Done.",
+    "BAD_REQUEST": "The request could not be read. Reload the page and try again.",
+    "BODY_TOO_LARGE": "The request is too large.",
+    "VALIDATION_FAILED": "Some fields are invalid.",
+    "RATE_LIMITED": "Too many attempts. Wait a moment and try again.",
+    "UNAUTHORIZED": "Your session has ended. Sign in again.",
+    "FORBIDDEN": "You do not have permission for this action.",
+    "NOT_FOUND": "Not found.",
+    "METHOD_NOT_ALLOWED": "This action is not supported.",
+    "INTERNAL_ERROR": "Something went wrong on the server. Try again.",
+    "NOT_READY": "The service is starting. Try again in a moment.",
+    "INVALID_CREDENTIALS": "The email or the password is wrong.",
+    "INVALID_REFRESH": "Your session has expired. Sign in again.",
+    "WEAK_PASSWORD": "Use 12 to 72 characters. Some special characters count as more than one.",
+    "WRONG_PASSWORD": "The current password is wrong.",
+    "PASSWORD_CHANGED": "The password was changed meanwhile. Sign in again.",
+    "INVALID_TOKEN": "This link is invalid or has expired. Ask for a new one.",
+    "USER_NOT_FOUND": "User not found.",
+    "EMAIL_TAKEN": "This email is already in use.",
+    "INVALID_EMAIL": "Enter a valid email address.",
+    "INVALID_NAME": "The name must be 1 to 200 characters.",
+    "INVALID_STATUS": "The status must be active or disabled.",
+    "INVALID_LIMIT": "The page size is invalid.",
+    "INVALID_CURSOR": "The page link is invalid. Start from the first page.",
+    "INVALID_ROLES": "Send the roles as a list.",
+    "CANNOT_TARGET_SELF": "You cannot change your own status or roles.",
+    "TARGET_ABOVE": "This account has more access than yours.",
+    "CANNOT_ACTIVATE_INVITED": "An invited account becomes active when its password is set.",
+    "NOT_INVITED": "This account is not waiting for an invitation.",
+    "INVITE_IN_FLIGHT": "An invitation is being sent. Try again shortly.",
+    "UNKNOWN_ROLE": "One of the roles does not exist.",
+    "ROLE_ABOVE_CALLER": "You cannot grant a role with permissions you do not hold.",
+    "NETWORK": "The server cannot be reached. Check your connection and try again.",
+    "UNKNOWN": "Something went wrong. Try again."
+  }
+}

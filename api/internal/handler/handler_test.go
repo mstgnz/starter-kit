@@ -10,6 +10,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -310,11 +311,13 @@ func TestUsersHandlers(t *testing.T) {
 		s := &stub{page: domain.UserPage{Users: []domain.User{u}, Next: &next}}
 		h := NewUsers(s, &recLog{})
 		res := call(t, "GET", "/users", "/users?limit=1&after="+id, "", h.List, false)
-		if res.status != 200 || !strings.Contains(res.raw, `"next":"`+next.String()+`"`) || s.gotArgs[1] != 1 {
+		// The page shape of the kit layer guide: {items, pagination}.
+		if res.status != 200 || !strings.Contains(res.raw, `"items":[{"id":"`+id+`"`) ||
+			!strings.Contains(res.raw, `"pagination":{"next_cursor":"`+next.String()+`"}`) || s.gotArgs[1] != 1 {
 			t.Fatalf("%d %s %v", res.status, res.raw, s.gotArgs)
 		}
 		s.page = domain.UserPage{}
-		if res := call(t, "GET", "/users", "/users", "", h.List, false); res.status != 200 || !strings.Contains(res.raw, `"users":[]`) || !strings.Contains(res.raw, `"next":null`) {
+		if res := call(t, "GET", "/users", "/users", "", h.List, false); res.status != 200 || !strings.Contains(res.raw, `"items":[]`) || !strings.Contains(res.raw, `"pagination":{"next_cursor":null}`) {
 			t.Fatalf("empty page: %s", res.raw)
 		}
 		for q, code := range map[string]string{"after=7": CodeInvalidCursor, "limit=0": CodeInvalidLimit, "limit=101": CodeInvalidLimit, "limit=x": CodeInvalidLimit} {
@@ -495,6 +498,36 @@ func TestLangCodes_EveryMappedCodeIsListed(t *testing.T) {
 			}
 			if s.field == "" && (s.status < 400 || s.status > 499) {
 				t.Errorf("%s maps to status %d", s.code, s.status)
+			}
+		}
+	}
+}
+
+// The panel shows each code's text from apiErrors in its message files; a code missing
+// there reaches the user as the generic UNKNOWN text instead of its reason.
+func TestLangCodes_EveryCodeHasPanelMessages(t *testing.T) {
+	files, err := filepath.Glob(filepath.Join("..", "..", "..", "panel", "messages", "*.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	codes := LangCodes()
+	if len(files) < 2 || len(codes) < 30 {
+		t.Fatalf("walked only %d message files and %d codes", len(files), len(codes))
+	}
+	for _, file := range files {
+		raw, err := os.ReadFile(file) //nolint:gosec // G304: a path from the fixed glob above
+		if err != nil {
+			t.Fatal(err)
+		}
+		var messages struct {
+			APIErrors map[string]string `json:"apiErrors"`
+		}
+		if err := json.Unmarshal(raw, &messages); err != nil {
+			t.Fatalf("%s: %v", file, err)
+		}
+		for _, code := range codes {
+			if strings.TrimSpace(messages.APIErrors[code]) == "" {
+				t.Errorf("%s has no apiErrors.%s", filepath.Base(file), code)
 			}
 		}
 	}

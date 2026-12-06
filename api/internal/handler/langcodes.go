@@ -41,8 +41,9 @@ var businessCodes = []string{
 	CodeInviteInFlight, CodeUnknownRole, CodeRoleAboveCaller,
 }
 
-// LangCodes lists every code a response can carry, transport and business. A test checks
-// that each one has a message in every panel message file.
+// LangCodes lists every code a response can carry, transport and business.
+// TestLangCodes_EveryCodeHasPanelMessages checks that each one has a message in every
+// panel message file.
 func LangCodes() []string {
 	return slices.Concat(response.TransportCodes, businessCodes)
 }

@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "title": "Yönetim paneli"
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "loadMore": "Daha fazla göster"
+  },
+  "nav": {
+    "label": "Ana menü",
+    "home": "Ana sayfa",
+    "users": "Kullanıcılar",
+    "profile": "Profil",
+    "signOut": "Çıkış yap",
+    "signingOut": "Çıkış yapılıyor…"
+  },
+  "status": {
+    "invited": "Davet edildi",
+    "active": "Aktif",
+    "disabled": "Devre dışı"
+  },
+  "login": {
+    "title": "Giriş yap",
+    "email": "E-posta",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor…",
+    "forgot": "Şifreni mi unuttun?",
+    "passwordSet": "Şifren belirlendi. Bu şifreyle giriş yap.",
+    "passwordChanged": "Şifren değişti. Yeni şifrenle giriş yap."
+  },
+  "forgot": {
+    "title": "Şifreni sıfırla",
+    "intro": "E-posta adresini gir. Adres bir hesaba aitse sıfırlama bağlantısı gönderilir. Bağlantı bir saat geçerlidir.",
+    "email": "E-posta",
+    "submit": "Bağlantıyı gönder",
+    "submitting": "Gönderiliyor…",
+    "sent": "Gelen kutunu kontrol et. Adres bir hesaba aitse bağlantı birkaç dakika içinde orada olur.",
+    "back": "Girişe dön"
+  },
+  "setPassword": {
+    "title": "Şifreni belirle",
+    "intro": "12 ile 72 karakter arasında bir şifre seç.",
+    "password": "Yeni şifre",
+    "confirm": "Şifreyi tekrar gir",
+    "submit": "Şifreyi kaydet",
+    "submitting": "Kaydediliyor…",
+    "missingToken": "Bu bağlantı eksik. E-postadaki bağlantıyı yeniden aç ya da yeni bir bağlantı iste.",
+    "newLink": "Yeni bağlantı iste"
+  },
+  "home": {
+    "title": "Ana sayfa",
+    "welcome": "Hoş geldin, {name}",
+    "intro": "Hesabının erişebildiği bölümleri menüden açabilirsin.",
+    "permissions": "Yetkilerin",
+    "noPermissions": "Hesabının henüz bir yetkisi yok. Bir yöneticiden rol iste."
+  },
+  "profile": {
+    "title": "Profil",
+    "account": "Hesap",
+    "name": "Ad",
+    "email": "E-posta",
+    "changePassword": "Şifre değiştir",
+    "changeIntro": "Değişiklikten sonra bu oturum dahil tüm oturumlar kapanır. Yeni şifrenle yeniden giriş yaparsın.",
+    "currentPassword": "Mevcut şifre",
+    "newPassword": "Yeni şifre",
+    "confirmPassword": "Yeni şifreyi tekrar gir",
+    "submit": "Şifreyi değiştir",
+    "submitting": "Değiştiriliyor…"
+  },
+  "users": {
+    "title": "Kullanıcılar",
+    "invite": "Kullanıcı davet et",
+    "empty": "Henüz kullanıcı yok.",
+    "name": "Ad",
+    "email": "E-posta",
+    "status": "Durum",
+    "superuser": "Süper kullanıcı",
+    "loadingMore": "Yükleniyor…"
+  },
+  "userDetail": {
+    "back": "Tüm kullanıcılar",
+    "details": "Bilgiler",
+    "name": "Ad",
+    "email": "E-posta",
+    "status": "Durum",
+    "createdAt": "Oluşturulma",
+    "superuser": "Bu hesap bir süper kullanıcı. Yalnızca başka bir süper kullanıcı değiştirebilir.",
+    "save": "Değişiklikleri kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Değişiklikler kaydedildi.",
+    "roles": "Roller",
+    "rolesIntro": "Bir rol bir grup yetki verir. Değişiklik kullanıcının oturumlarını kapatır.",
+    "rolesSave": "Rolleri kaydet",
+    "rolesSaved": "Roller kaydedildi.",
+    "noRoles": "Tanımlı rol yok.",
+    "invitation": "Davet",
+    "invitationIntro": "Bu kullanıcı henüz şifresini belirlemedi.",
+    "resend": "Daveti yeniden gönder",
+    "resending": "Gönderiliyor…",
+    "resent": "Yeni davet gönderildi."
+  },
+  "invite": {
+    "title": "Kullanıcı davet et",
+    "intro": "Kullanıcıya şifresini belirlemesi için bir bağlantı içeren e-posta gider. Bağlantı bir saat geçerlidir.",
+    "name": "Ad",
+    "email": "E-posta",
+    "submit": "Daveti gönder",
+    "submitting": "Gönderiliyor…"
+  },
+  "forbidden": {
+    "title": "Erişim yok",
+    "body": "Hesabının bu sayfayı açma yetkisi yok.",
+    "home": "Ana sayfaya git"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığın sayfa yok.",
+    "home": "Ana sayfaya git"
+  },
+  "errors": {
+    "title": "Bir şeyler ters gitti",
+    "body": "Sayfa yüklenemedi. Tekrar dene; yine olmazsa bu referansı bir yöneticiye ilet.",
+    "reference": "Referans: {id}",
+    "retry": "Tekrar dene"
+  },
+  "validation": {
+    "required": "Bu alan zorunlu.",
+    "mismatch": "Şifreler eşleşmiyor."
+  },
+  "apiErrors": {
+    "OK": "Tamam.",
+    "BAD_REQUEST": "İstek okunamadı. Sayfayı yenileyip tekrar dene.",
+    "BODY_TOO_LARGE": "İstek çok büyük.",
+    "VALIDATION_FAILED": "Bazı alanlar geçersiz.",
+    "RATE_LIMITED": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.",
+    "UNAUTHORIZED": "Oturumun sona erdi. Yeniden giriş yap.",
+    "FORBIDDEN": "Bu işlem için yetkin yok.",
+    "NOT_FOUND": "Bulunamadı.",
+    "METHOD_NOT_ALLOWED": "Bu işlem desteklenmiyor.",
+    "INTERNAL_ERROR": "Sunucuda bir sorun oluştu. Tekrar dene.",
+    "NOT_READY": "Servis başlıyor. Birazdan tekrar dene.",
+    "INVALID_CREDENTIALS": "E-posta ya da şifre yanlış.",
+    "INVALID_REFRESH": "Oturumunun süresi doldu. Yeniden giriş yap.",
+    "WEAK_PASSWORD": "12 ile 72 karakter arasında bir şifre kullan. Bazı özel karakterler birden fazla sayılır.",
+    "WRONG_PASSWORD": "Mevcut şifre yanlış.",
+    "PASSWORD_CHANGED": "Şifre bu arada değişti. Yeniden giriş yap.",
+    "INVALID_TOKEN": "Bu bağlantı geçersiz ya da süresi dolmuş. Yeni bir bağlantı iste.",
+    "USER_NOT_FOUND": "Kullanıcı bulunamadı.",
+    "EMAIL_TAKEN": "Bu e-posta adresi zaten kullanılıyor.",
+    "INVALID_EMAIL": "Geçerli bir e-posta adresi gir.",
+    "INVALID_NAME": "Ad 1 ile 200 karakter arasında olmalı.",
+    "INVALID_STATUS": "Durum aktif ya da devre dışı olmalı.",
+    "INVALID_LIMIT": "Sayfa boyutu geçersiz.",
+    "INVALID_CURSOR": "Sayfa bağlantısı geçersiz. İlk sayfadan başla.",
+    "INVALID_ROLES": "Rolleri liste olarak gönder.",
+    "CANNOT_TARGET_SELF": "Kendi durumunu ya da rollerini değiştiremezsin.",
+    "TARGET_ABOVE": "Bu hesabın erişimi seninkinden fazla.",
+    "CANNOT_ACTIVATE_INVITED": "Davet edilen hesap, şifresi belirlendiğinde aktif olur.",
+    "NOT_INVITED": "Bu hesap bir davet beklemiyor.",
+    "INVITE_IN_FLIGHT": "Bir davet gönderiliyor. Birazdan tekrar dene.",
+    "UNKNOWN_ROLE": "Rollerden biri yok.",
+    "ROLE_ABOVE_CALLER": "Sahip olmadığın yetkileri içeren bir rol veremezsin.",
+    "NETWORK": "Sunucuya ulaşılamıyor. Bağlantını kontrol edip tekrar dene.",
+    "UNKNOWN": "Bir şeyler ters gitti. Tekrar dene."
+  }
+}

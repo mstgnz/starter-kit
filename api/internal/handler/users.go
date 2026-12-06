@@ -89,18 +89,24 @@ func (h *Users) List(w http.ResponseWriter, r *http.Request) {
 		h.handleUserError(w, r, err)
 		return
 	}
-	out := struct {
-		Users []userDTO `json:"users"`
-		Next  *string   `json:"next"`
-	}{Users: make([]userDTO, 0, len(page.Users))}
+	out := userPageDTO{Items: make([]userDTO, 0, len(page.Users))}
 	for _, u := range page.Users {
-		out.Users = append(out.Users, toUserDTO(u))
+		out.Items = append(out.Items, toUserDTO(u))
 	}
 	if page.Next != nil {
 		next := page.Next.String()
-		out.Next = &next
+		out.Pagination.NextCursor = &next
 	}
 	response.Success(w, http.StatusOK, out)
+}
+
+// userPageDTO is a keyset page in the shape of the kit panel layer guide: the items, and
+// the cursor to pass as ?after= for the next page, null on the last one.
+type userPageDTO struct {
+	Items      []userDTO `json:"items"`
+	Pagination struct {
+		NextCursor *string `json:"next_cursor"`
+	} `json:"pagination"`
 }
 
 type userDetailDTO struct {

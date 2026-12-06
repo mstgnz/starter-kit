@@ -364,7 +364,23 @@ func TestFlow_InviteToSignedInStaffWithItsPermissions(t *testing.T) {
 	}](t, me.data).Permissions; !slices.Equal(perms, []string{domain.PermUsersRead}) {
 		t.Fatalf("viewer permissions = %v", perms)
 	}
-	a.expect(a.call("GET", "/v1/users", viewer.Access, nil), http.StatusOK)
+	// Two accounts, one per page: the cursor of the first page leads to the second, the last.
+	type page struct {
+		Items []struct {
+			ID string `json:"id"`
+		} `json:"items"`
+		Pagination struct {
+			NextCursor *string `json:"next_cursor"`
+		} `json:"pagination"`
+	}
+	first := decode[page](t, a.expect(a.call("GET", "/v1/users?limit=1", viewer.Access, nil), http.StatusOK).data)
+	if len(first.Items) != 1 || first.Pagination.NextCursor == nil || *first.Pagination.NextCursor != first.Items[0].ID {
+		t.Fatalf("first page = %+v", first)
+	}
+	last := decode[page](t, a.expect(a.call("GET", "/v1/users?limit=1&after="+*first.Pagination.NextCursor, viewer.Access, nil), http.StatusOK).data)
+	if len(last.Items) != 1 || last.Items[0].ID == first.Items[0].ID || last.Pagination.NextCursor != nil {
+		t.Fatalf("last page = %+v", last)
+	}
 	a.expect(a.call("GET", "/v1/users/"+id, viewer.Access, nil), http.StatusOK)
 	a.expect(a.call("POST", "/v1/users", viewer.Access, map[string]string{"email": "x@x.test", "name": "X"}), http.StatusForbidden)
 	a.expect(a.call("PUT", "/v1/users/"+root.User.ID+"/roles", viewer.Access, map[string][]string{"roles": {"admin"}}), http.StatusForbidden)
