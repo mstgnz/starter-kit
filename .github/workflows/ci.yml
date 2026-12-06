@@ -1,0 +1,61 @@
+# The gate every push and pull request passes. Each job calls the same make targets people
+# run locally. There is no deploy job: a project adds one after image, from main only,
+# serialized, so nothing ships without this gate green on the same commit.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# One run per ref. A newer push cancels an older run, except on main, where every commit
+# keeps its own result.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  api:
+    # Pinned so a move of ubuntu-latest cannot change the gate. The image ships Docker for
+    # the throwaway Postgres, psql for loading the schema, and gcc for -race.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the coverage floor step reads the base commit
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+
+      - name: Tool versions
+        run: |
+          go version
+          docker version --format 'docker {{.Server.Version}}'
+          psql --version
+
+      - name: Check (lint, unit and integration with -race, coverage floor)
+        run: make -C api check
+
+      - name: Coverage floor not lowered
+        working-directory: api
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: ./scripts/coverage-floor-not-lowered.sh "$BASE"
+
+      - name: Vulnerabilities
+        run: make -C api vuln
+
+      - name: struct.sql matches migrations
+        run: make schema-check
+
+      - name: migrate.sh modes
+        run: make migrate-test
+
+      - name: Image
+        run: make -C api image

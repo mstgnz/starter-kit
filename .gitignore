@@ -1,3 +1,25 @@
+# Local environment files hold credentials; only the .env.example files are committed.
 .env
-.idea
+.env.*
+!.env.example
+
+# Editors and the OS
+.idea/
+.vscode/
 .DS_Store
+
+# API build and test output
+api/bin/
+api/coverage/
+
+# make schema-check writes its fresh dump here and compares it with struct.sql
+.schema-check/
+
+# make migrate-test writes one folder of fixtures and logs per run here
+.migrate-test/
+
+# Next.js apps
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo

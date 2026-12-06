@@ -1,0 +1,23 @@
+# Definition tables whose rows are committed to the repository.
+#
+# One table name per line. Lines starting with # are ignored.
+#
+# WHAT BELONGS HERE
+#   Tables that give meaning to an id: *_types, *_statuses, *_situations,
+#   *_roles, *_categories, currency lists, country lists. Rows that change when
+#   somebody writes a migration, not when a customer uses the product.
+#
+# WHAT DOES NOT
+#   Anything a customer created or that identifies a person. Anything that
+#   holds per-installation state: feature flags, tenant rows, configuration
+#   somebody switched on. A new installation must not inherit another
+#   installation's settings, and this file is applied to new installations.
+#
+# THE LIST IS WRITTEN BY HAND, ON PURPOSE
+#   `scripts/schema-dump.sh --suggest` proposes candidates by name. It proposes
+#   only. Adding a table here commits its rows permanently: git does not forget,
+#   and a table added because its name looked right is how customer data ends
+#   up in a repository.
+#
+#   Read the table before you add it. Every time.
+
