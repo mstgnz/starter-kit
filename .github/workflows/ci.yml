@@ -86,3 +86,30 @@ jobs:
 
       - name: Image
         run: make -C panel image
+
+  web:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The Node version lives in .nvmrc, beside the Dockerfile's node image; they move together.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        run: make -C web install
+
+      - name: Check (lint, typecheck, unit tests, build)
+        run: make -C web check
+
+      - name: Vulnerabilities
+        run: make -C web audit
+
+      - name: Image
+        run: make -C web image

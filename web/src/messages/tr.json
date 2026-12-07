@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "siteName": "Starter",
+    "tagline": "İlk günden yayına hazır bir ürün temeli",
+    "description": "Starter, web ürünleri için bir temeldir: Go API, yönetim paneli ve bu site; oturum açma, roller ve testler hazır."
+  },
+  "nav": {
+    "skip": "İçeriğe geç",
+    "language": "Dil"
+  },
+  "locales": {
+    "en": "English",
+    "tr": "Türkçe"
+  },
+  "home": {
+    "title": "Altyapıyla değil, ürünle uğraşın",
+    "lead": "Oturum açma, roller, e-posta, güvenlik başlıkları ve test edilmiş bir API hazır. Bu sayfayı kendi hikâyenizle değiştirin.",
+    "featuresTitle": "İçinde neler var",
+    "features": {
+      "api": {
+        "title": "Test edilmiş bir API",
+        "body": "Go, PostgreSQL ve rol tabanlı yetkiler; birim ve entegrasyon testleriyle."
+      },
+      "panel": {
+        "title": "Bir yönetim paneli",
+        "body": "Personel güvenli çerez oturumlarıyla giriş yapar, kullanıcı davet eder ve rollerini yönetir."
+      },
+      "site": {
+        "title": "Herkese açık bir site",
+        "body": "İki dilde sunucuda üretilen sayfalar; arama motoru bilgileri ve sıkı bir içerik güvenlik politikası ile."
+      }
+    }
+  },
+  "footer": {
+    "rights": "© {year} {siteName}"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığınız sayfa yok ya da taşındı.",
+    "home": "Ana sayfaya dön"
+  },
+  "errors": {
+    "title": "Bir şeyler ters gitti",
+    "body": "Sayfa gösterilemedi. Birazdan tekrar deneyin.",
+    "reference": "Referans: {id}",
+    "retry": "Tekrar dene"
+  }
+}

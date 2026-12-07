@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+node_modules
+.next
+coverage
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

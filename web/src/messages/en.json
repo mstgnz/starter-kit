@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "siteName": "Starter",
+    "tagline": "A product foundation you can ship on day one",
+    "description": "Starter is a foundation for web products: a Go API, an admin panel and this site, with sign-in, roles and tests already in place."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "language": "Language"
+  },
+  "locales": {
+    "en": "English",
+    "tr": "Türkçe"
+  },
+  "home": {
+    "title": "Build the product, not the plumbing",
+    "lead": "Sign-in, roles, mail, security headers and a tested API are already here. Replace this page with your own story.",
+    "featuresTitle": "What is inside",
+    "features": {
+      "api": {
+        "title": "A tested API",
+        "body": "Go, PostgreSQL and role-based permissions, covered by unit and integration tests."
+      },
+      "panel": {
+        "title": "An admin panel",
+        "body": "Staff sign in with secure cookie sessions, invite users and manage their roles."
+      },
+      "site": {
+        "title": "A public site",
+        "body": "Server-rendered pages in two languages, with search metadata and a strict content security policy."
+      }
+    }
+  },
+  "footer": {
+    "rights": "© {year} {siteName}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you asked for does not exist or has moved.",
+    "home": "Back to the home page"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "body": "The page could not be shown. Try again in a moment.",
+    "reference": "Reference: {id}",
+    "retry": "Try again"
+  }
+}

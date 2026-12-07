@@ -8,6 +8,7 @@ SCHEMA_DB := starter_schema
 check:
 	$(MAKE) -C api check
 	$(MAKE) -C panel check
+	$(MAKE) -C web check
 
 # Builds the schema from migrations/ in a throwaway Postgres (--rm, no volume, loopback
 # only, trust auth), as the roles production uses: db-roles-apply.sh, then migrate.sh
