@@ -1,5 +1,5 @@
 # Targets that span the repository. Each app has its own Makefile for its gate.
-.PHONY: check schema schema-check migrate-test
+.PHONY: check schema schema-check migrate-test compose-test docs-check
 
 PG_IMAGE := postgres:19.0-alpine
 SCHEMA_CONTAINER := starter-schema-db
@@ -45,3 +45,16 @@ schema-check:
 # writes its fixtures and logs to a new folder in .migrate-test/.
 migrate-test:
 	@PG_IMAGE=$(PG_IMAGE) scripts/migrate-test.sh
+
+# docker-compose.yml and dev-db-init.sh, no image built: the compose model, the host guard,
+# and db-init twice on a throwaway database. Each run writes its env file and logs to a new
+# folder in .compose-test/ and ends by taking down its own project's containers and network.
+compose-test:
+	@scripts/compose-test.sh
+
+# The documentation standard: docs/ shape, front matter, links, diagrams, and struct.sql
+# not behind a migration. Run at the end of a task that changed docs/ or code a document
+# covers; never part of check, CI or a git hook. Neither script connects to a database.
+docs-check:
+	@./scripts/check-docs.sh
+	@./scripts/schema-dump.sh --check

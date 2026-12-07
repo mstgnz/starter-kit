@@ -1,0 +1,60 @@
+# Weekly dependency updates. Minor and patch updates arrive as one pull request per
+# ecosystem and directory; each major update gets its own. Every pull request runs the CI
+# gate; making a green gate a condition of the merge is a branch protection setting on main.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /api
+    schedule:
+      interval: weekly
+    groups:
+      go-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directories: [/panel, /web]
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # eslint-config-next 16.5 accepts typescript below 6.1, and the react, import and
+      # jsx-a11y eslint plugins accept eslint 9 only. Recheck both on each Next.js upgrade.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # A golang or node image update must also move the go line in api/go.mod, or .nvmrc and
+  # the engines field of panel/ and web/package.json: the versions move together.
+  - package-ecosystem: docker
+    directories: [/api, /panel, /web]
+    schedule:
+      interval: weekly
+    groups:
+      images-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # A postgres update must also move PG_IMAGE in the root Makefile and api/Makefile, and
+  # the image in scripts/migrate-test.sh.
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      compose-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]

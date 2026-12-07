@@ -37,6 +37,7 @@ jobs:
         run: |
           go version
           docker version --format 'docker {{.Server.Version}}'
+          docker compose version
           psql --version
 
       - name: Check (lint, unit and integration with -race, coverage floor)
@@ -56,6 +57,9 @@ jobs:
 
       - name: migrate.sh modes
         run: make migrate-test
+
+      - name: Compose stack and dev-db-init
+        run: make compose-test
 
       - name: Image
         run: make -C api image

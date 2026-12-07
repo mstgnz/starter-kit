@@ -18,6 +18,12 @@ api/coverage/
 # make migrate-test writes one folder of fixtures and logs per run here
 .migrate-test/
 
+# make compose-test writes one folder of throwaway env, override and logs per run here
+.compose-test/
+
+# Personal Claude Code permissions; the shared ones are .claude/settings.json
+.claude/settings.local.json
+
 # Next.js apps
 node_modules/
 .next/
