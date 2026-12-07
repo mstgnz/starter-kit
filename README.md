@@ -1,129 +1,171 @@
-# Web & Panel & API Project
+# Starter Kit
 
-This project consists of three main components:
+> A starting point for a product that needs a Go API, a staff panel with invite-only accounts and roles, and a public website.
 
-- A web application (frontend)
-- An API service (backend)
-- An Angular panel application (admin dashboard)
+Staff are invited by email, set a password through a one-hour link, sign in to the panel and
+work within the permissions of their roles. The panel keeps the session in httpOnly cookies
+and is the API's only client; the public site is separate and never calls the API. Copy the
+kit, rename it as described below, and build your product on it.
 
-## Project Structure
+Version 1, an Angular panel and a templ site, stays reachable at the tag `v1.5.1`.
 
+---
+
+## Status
+
+| | |
+|---|---|
+| Stage | building: v2 on the `v2` branch, headed for `v2.0.0` |
+| Owner | the repository maintainer |
+| Production | not deployed: each project deploys its own copy |
+| Last reviewed | 2026-12-07 |
+
+## Stack
+
+| Layer | Technology | Location |
+|---|---|---|
+| API | Go 1.27, chi v5, sqlx over pgx v5, grantz v0.5.0, PostgreSQL 19 | `api/` |
+| Panel | Next.js 16.5, React 19.3, next-intl, TypeScript, Node 26 | `panel/` |
+| Web | Next.js 16.5, React 19.3, next-intl, TypeScript, Node 26 | `web/` |
+
+## Running it locally
+
+You need Docker with Compose. Every port listens on 127.0.0.1 only.
+
+```bash
+git clone https://github.com/mstgnz/starter-kit.git
+cd starter-kit
+cp .env.example .env
+# Fill each empty secret in .env with its own value from: openssl rand -hex 32
+docker compose up --build
 ```
-/api                 - Backend API service
-    /asset          - API assets including Swagger documentation
-    /cmd            - Application entry point
-    /handler        - HTTP request handlers
-    /internal       - Internal packages (auth, config, connections, etc.)
-    /model          - Data models and entities
-    /pkg            - Reusable packages
-    /service        - Business logic and application services
-    /view           - API documentation views
 
-/web                - Frontend Web application
-    /asset          - Frontend assets (CSS, JS, images)
-    /cmd            - Web application entry point
-    /handler        - HTTP request handlers
-    /model          - Data models
-    /service        - Service packages
-    /view           - Frontend templates and components
+`.env` holds `POSTGRES_PASSWORD`, `STARTER_APP_PASSWORD`, `STARTER_READER_PASSWORD` and
+`JWT_SECRET`, and optionally the host ports `DB_PORT`, `PANEL_PORT`, `WEB_PORT` and
+`MAILPIT_PORT`. On every start the `db-init` service creates the roles once, sets their
+passwords and applies pending migrations.
 
-/panel              - Angular Admin Dashboard
-    /src            - Source files
-        /app        - Application modules and components
-            /guards      - Authentication and permission guards
-            /interfaces - TypeScript interfaces
-            /layout     - Layout components
-            /modules    - Feature modules
-            /services   - Application services
-            /shared    - Shared modules and components
+When it is up:
+
+| What | Where |
+|---|---|
+| Panel | http://localhost:3000 |
+| Public site | http://localhost:3001 |
+| Mailpit, the local mail catcher | http://localhost:8025 |
+| API | not published; only the panel reaches it |
+
+Create the first superuser, then open its mail in Mailpit, follow the link, set a password and
+sign in:
+
+```bash
+docker compose run --rm api invite-admin -email you@example.com -name "Your Name"
 ```
 
-## Features
+Use `localhost` in the browser: over plain http on another host name the panel refuses
+sign-in ([open questions](./docs/project/open-questions.md) Q-08). `docker compose down`
+stops the stack and keeps the data. Postgres reads `POSTGRES_PASSWORD` only when its volume
+is created, so a new value needs a new volume.
 
-### API Service
+Each app also runs on its own with `make run` in its folder; its `.env.example` names the
+variables it reads. The panel and the site read a `.env` file in their folder; the API reads
+only its process environment and needs a database with the roles and the schema
+(`scripts/db-roles-apply.sh`, then `scripts/migrate.sh --apply`).
 
-- Modular and scalable architecture
-- JWT Authentication
-- Database integrations (PostgreSQL, Redis, Kafka)
-- Swagger API documentation
-- Input validation
-- Comprehensive error handling
-- Logging system
-- Email functionality
-- SQL query builder
-- Caching mechanisms
+## Repository layout
 
-### Web Application
+| Path | What is in it |
+|---|---|
+| `api/` | The Go API: `cmd/api` (the `serve` and `invite-admin` commands) and `internal/` |
+| `panel/` | The staff panel, Next.js |
+| `web/` | The public site, Next.js |
+| `migrations/` | SQL migrations, one dated file each, with the undo SQL in its header |
+| `struct.sql` | The schema those migrations produce, generated by `make schema` |
+| `scripts/` | Database roles, migrations, the compose and migration tests, the docs checks |
+| `docs/` | Everything that is prose rather than code. Start at [docs/README.md](./docs/README.md) |
+| `.github/` | CI and Dependabot |
+| `CLAUDE.md`, `.claude/` | Instructions for a coding agent; see below |
 
-- Modern frontend architecture
-- Localization support
-- Template rendering
-- GraphQL integration
-- CDN support
-- Excel file handling
-- Component-based structure
-- Responsive design
+## Make targets
 
-### Angular Panel
+| Command | Does |
+|---|---|
+| `make check` | every app's gate: `api`, `panel`, `web` |
+| `make -C api check` | gofmt, vet and golangci-lint, then a throwaway Postgres, unit and integration tests with `-race`, coverage against `api/.coverage-floor` |
+| `make -C panel check`, `make -C web check` | lint, typecheck, unit tests, build |
+| `make -C <app> image` | the Docker image, tagged with the commit |
+| `make -C api vuln`, `make -C panel audit`, `make -C web audit` | known vulnerabilities in dependencies |
+| `make schema` | regenerates `struct.sql` from `migrations/`; run it in the same commit as a migration |
+| `make schema-check` | fails when `struct.sql` is not what `migrations/` produce |
+| `make migrate-test` | every mode of `scripts/migrate.sh` against fixtures |
+| `make compose-test` | the compose model and `db-init` against a throwaway database |
+| `make docs-check` | the documentation standard; run it at the end of a task that changed `docs/` |
 
-- Modern Angular-based admin dashboard
-- Component-based architecture
-- Authentication and authorization
-- Role-based access control
-- Responsive layout system
-- Service integration with API
-- Interceptors for request/response handling
-- TypeScript interfaces for type safety
-- Shared modules and components
-- Guard-protected routes
+CI runs the same targets on every push and pull request.
 
-## Getting Started
+Migrations against a real database run with `scripts/migrate.sh --host H --port P --dbname D`
+as `starter_writer`, with the password in the environment. It is a dry run that rolls back
+until you add `--apply`.
 
-1. **Clone the repository**:
+## Starting a project from the kit
 
-   ```bash
-   git clone https://github.com/mstgnz/starter-kit.git
-   ```
+Rename these, then run `make check` and `make compose-test`:
 
-2. **Setup API Service**:
+1. **The Go module path** `github.com/mstgnz/starter-kit/api`: `api/go.mod`
+   (`go mod edit -module <your path>`) and every import under `api/`.
+2. **The database `starter` and the roles `starter_writer`, `starter_app`,
+   `starter_reader`**: `scripts/db-roles.sql`, `scripts/dev-db-init.sh`,
+   `scripts/compose-test.sh`, `docker-compose.yml` (`DB_NAME`, `DATABASE_APP_URL`),
+   `.env.example` (the `STARTER_*_PASSWORD` keys, also in `docker-compose.yml`), the root
+   `Makefile` (`SCHEMA_DB` and the writer role), `api/Makefile` (`TEST_DB_NAME` and both
+   roles) and the test DSN in `api/internal/config/config_test.go`.
+3. **Image, package and container names** `starter-api`, `starter-panel`, `starter-web`,
+   `starter-test-db`, `starter-schema-db`: the `APP` and container variables of the three
+   Makefiles, and `name` in `panel/package.json` and `web/package.json` (then `npm install`
+   to update the lock files).
+4. **The token issuer and audience** defaults `starter-api` and `starter-panel` in
+   `api/internal/config/config.go`, or set `JWT_ISSUER` and `JWT_AUDIENCE`.
+5. **Ownership**: `LICENSE`, `.github/FUNDING.yml`, and the `owner` field and charter in
+   `docs/`.
 
-   ```bash
-   cd api
-   cp .env.example .env    # Configure your environment variables
-   go mod tidy            # Install dependencies
-   make live              # Run the API service
-   ```
+## Deploying
 
-3. **Setup Web Application**:
+There is no deploy job: each project deploys to its own host. CI already checks each app and
+builds its image. Add the deploy as a job in `.github/workflows/ci.yml` that runs only on
+`main`, needs the `api`, `panel` and `web` jobs, and never runs two at once. Production needs
+`APP_ENV=production`, https origins, SMTP with TLS and at least one trusted proxy hop in front
+of the panel; each app refuses to start otherwise
+([security rules](./docs/project/rules/security.md) R-SECURITY-13).
 
-   ```bash
-   cd web
-   cp .env.example .env    # Configure your environment variables
-   go mod tidy            # Install dependencies
-   make live              # Run the web application
-   ```
+## Documentation
 
-4. **Setup Angular Panel**:
-   ```bash
-   cd panel
-   npm install              # Install dependencies
-   npm start               # Run the development server
-   ```
+All of it is under [`docs/`](./docs/README.md), indexed by category. The entry points:
 
-## Configuration
+- [Project handbook](./docs/project/README.md) - what the project is, its modules, flows and rules. Start with the charter
+- [Architecture](./docs/architecture/README.md) - how the system is put together and why
 
-Both the API and Web components use `.env` files for configuration. Example files (`.env.example`) are provided in each directory. Make sure to configure these properly before running the applications.
+Documents export to PDF and Word with the scripts in
+[scripts/export](./scripts/export/README.md).
 
-## Development
+## Agent configuration
 
-- The API service runs on port specified in the API's `.env` file
-- The Web application runs on port specified in the Web's `.env` file
-- API documentation is available at `/view/swagger.html` in the API service
+`CLAUDE.md` and `.claude/` hold instructions for a coding agent: the project's invariants,
+commands and layer guides. They link the maintainer's user-level rules under `~/.claude/`,
+which this repository does not ship, so those links open only where that configuration
+exists. A project may keep, adapt or delete both.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Report a vulnerability as
+[SECURITY.md](./SECURITY.md) says, never in a public issue.
+
+After a change that touches documentation, or code a document describes, run:
+
+```bash
+make docs-check
+```
+
+It is not a commit hook and not part of CI: it runs at the end of the task.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT, see [LICENSE](./LICENSE).
