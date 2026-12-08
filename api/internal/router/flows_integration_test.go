@@ -438,7 +438,7 @@ func TestFlow_ConcurrentRefreshesGetOnePair(t *testing.T) {
 }
 
 // A rotated token shown again inside the grace is refused alone; shown after it, it ends
-// the whole family (security-auth.md §3).
+// the whole family (M-AUTH-04).
 func TestFlow_ReuseAfterTheGraceRevokesTheFamily(t *testing.T) {
 	a := newFlowApp(t)
 	root := a.superuser()

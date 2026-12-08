@@ -1,5 +1,5 @@
 // Package clientip resolves the client address of a request. Every caller (rate limits,
-// logs) uses this one helper so the rule cannot drift (security.md §8).
+// logs) uses this one helper so the rule cannot drift (R-SECURITY-04).
 package clientip
 
 import (

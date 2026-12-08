@@ -264,7 +264,7 @@ func TestWalk_EveryMailRouteIsRateLimited(t *testing.T) {
 	}
 }
 
-// security.md §16, pinned on the real router: a panic is kept AND answered 500, and the
+// R-SECURITY-15, pinned on the real router: a panic is kept AND answered 500, and the
 // request line still records it.
 func TestPanicIsLoggedAndAnswered(t *testing.T) {
 	f := build(t, false, true)

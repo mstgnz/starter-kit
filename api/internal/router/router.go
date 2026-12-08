@@ -38,7 +38,7 @@ var PublicRoutes = []Route{
 
 // MailRoutes send an email. Each carries an IP rate limit ahead of its handler and of any
 // permission check (a staff route authenticates first), and its service a keyed one
-// (security.md §8).
+// (R-SECURITY-03).
 var MailRoutes = []Route{
 	{http.MethodPost, "/v1/auth/password/forgot", "reset link"},
 	{http.MethodPost, "/v1/users", "invitation link"},
@@ -81,7 +81,7 @@ type Deps struct {
 
 // New builds the handler. Order is load-bearing: RequestLogger sits outside Recoverer so
 // a panic's 500 is still logged, and PanicLogger sits inside Recoverer so it sees the
-// panic before Recoverer swallows it (security.md §16).
+// panic before Recoverer swallows it (R-SECURITY-15).
 func New(d Deps) http.Handler {
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID)

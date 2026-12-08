@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
 # Applies the pending files of migrations/ in name order and records each in
-# schema_migrations. A dry run by default; only --apply commits (database.md §11).
+# schema_migrations. A dry run by default; only --apply commits.
 #
 # With --apply each file runs in its own transaction with its schema_migrations row, and
 # the run stops at the first failure. A file whose first line is exactly
 #   -- migrate: no-transaction
-# runs outside a transaction, statement by statement, for CREATE INDEX CONCURRENTLY
-# (database.md §8). It runs with no lock or statement timeout, because a concurrent build
-# waits for every older transaction and a timeout leaves an invalid index; the file may
-# set its own. A failed build also leaves an invalid index, which IF NOT EXISTS skips on a
-# rerun, so the file is not recorded while any index in the public schema is invalid: the
-# run stops and names it. Undo a half-run first (DROP INDEX CONCURRENTLY IF EXISTS <name>,
-# as the file's header says), then run again.
+# runs outside a transaction, statement by statement, for CREATE INDEX CONCURRENTLY,
+# which keeps a live table writable during the build. It runs with no lock or statement
+# timeout, because a concurrent build waits for every older transaction and a timeout
+# leaves an invalid index; the file may set its own. A failed build also leaves an
+# invalid index, which IF NOT EXISTS skips on a rerun, so the file is not recorded while
+# any index in the public schema is invalid: the run stops and names it. Undo a half-run
+# first (DROP INDEX CONCURRENTLY IF EXISTS <name>, as the file's header says), then run
+# again.
 # The dry run runs every other pending file in one transaction, in order, and rolls back;
 # no-transaction files are listed and skipped, because they cannot be rolled back.
 # No file holds BEGIN or COMMIT itself.

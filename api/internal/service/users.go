@@ -50,7 +50,7 @@ type userStore interface {
 
 // UserService manages staff accounts. Route middleware checks the permission; this
 // service checks the target: nobody changes their own status or roles, and nobody but a
-// superuser changes an account that holds access they do not (security.md §4).
+// superuser changes an account that holds access they do not (M-USERS-01, M-USERS-02).
 type UserService struct {
 	store  userStore
 	perms  permissionReader
@@ -164,7 +164,7 @@ func (s *UserService) ResendInvite(ctx context.Context, p Principal, id domain.U
 }
 
 // limitInvite counts one invitation mail under the caller's limit and under the invited
-// address's (security.md §8). A hit is logged; a limiter failure is returned as it is.
+// address's (M-USERS-07). A hit is logged; a limiter failure is returned as it is.
 func (s *UserService) limitInvite(ctx context.Context, p Principal, email string) error {
 	for _, l := range []struct{ name, key string }{
 		{LimitInviteUser, p.UserID.String()},

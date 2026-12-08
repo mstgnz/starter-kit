@@ -198,7 +198,7 @@ func TestOpen_RefusesABadURLAndAnUnreachableServer(t *testing.T) {
 }
 
 // The API's role reads and writes rows and nothing more: no DDL, no TRUNCATE
-// (database.md §12), and the session timeouts arrive as startup parameters.
+// (R-SECURITY-20), and the session timeouts arrive as startup parameters.
 func TestAppRole_CannotChangeTheSchema(t *testing.T) {
 	s := fresh(t)
 	ctx := t.Context()
@@ -563,7 +563,7 @@ func TestRotateSession_ClaimsOnceAndReportsWhatItFound(t *testing.T) {
 }
 
 // Of N concurrent rotations of one token exactly one wins and one successor exists
-// (security-auth.md §3, concurrency.md §4).
+// (M-AUTH-03).
 func TestRotateSession_ConcurrentCallsHaveOneWinner(t *testing.T) {
 	s := fresh(t)
 	u := user(t, s, "a@x.test", domain.UserActive, "h1")
@@ -622,8 +622,8 @@ func TestRevokeFamilyByToken_TouchesOnlyThatFamily(t *testing.T) {
 }
 
 // A family revoke that meets a rotation of the same family in flight also revokes the
-// token that rotation inserts (security-auth.md §3: reuse and logout end the family). The
-// rotation is held inside its transaction, after the claim, until the revoke waits.
+// token that rotation inserts (M-AUTH-08, F-LOGOUT-03). The rotation is held inside its
+// transaction, after the claim, until the revoke waits.
 func TestRevokeFamily_AlsoEndsTheTokenARotationInFlightInserts(t *testing.T) {
 	revokes := []struct {
 		name   string

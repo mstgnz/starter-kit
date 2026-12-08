@@ -30,7 +30,7 @@ type errorSpec struct {
 }
 
 // writeError answers err: a rate-limit hit is a 429, a sentinel in specs its mapped
-// response, and anything else a logged 500 under event (security.md §16).
+// response, and anything else a logged 500 under event (R-SECURITY-14).
 func writeError(w http.ResponseWriter, r *http.Request, log eventLog, event string, specs []errorSpec, err error) {
 	if ex, ok := errors.AsType[*ratelimit.Exceeded](err); ok {
 		response.TooManyRequests(w, ex.RetryAfter)

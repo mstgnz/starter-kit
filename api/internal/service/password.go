@@ -16,7 +16,7 @@ import (
 	"github.com/mstgnz/starter-kit/api/internal/platform/validate"
 )
 
-// ActionTokenTTL is the lifetime of invite and reset links (security-auth.md §3).
+// ActionTokenTTL is the lifetime of invite and reset links (M-AUTH-09).
 const ActionTokenTTL = time.Hour
 
 // Password errors.

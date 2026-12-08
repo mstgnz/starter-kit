@@ -86,7 +86,7 @@ func TestClientIP_StoresTheResolvedAddress(t *testing.T) {
 	}
 }
 
-// security.md §16: Recoverer outside, PanicLogger inside. The panic is kept AND the client
+// R-SECURITY-15: Recoverer outside, PanicLogger inside. The panic is kept AND the client
 // gets a 500.
 func TestPanicLogger_InsideRecoverer(t *testing.T) {
 	log := &recLog{}

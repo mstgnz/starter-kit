@@ -1,6 +1,6 @@
 // Package logger writes structured logs to stdout and copies warnings, errors and
-// security events to a database sink through a bounded queue with one drainer
-// (security.md §16), so a database outage cannot multiply goroutines.
+// security events to a database sink through a bounded queue with one drainer, so a
+// database outage cannot multiply goroutines.
 package logger
 
 import (

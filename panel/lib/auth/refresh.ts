@@ -10,10 +10,10 @@ export type Rotate = (refreshToken: string, clientIp: string | null) => Promise<
 
 // singleFlight shares one rotation among the concurrent callers that hold the same
 // refresh token: a second tab or page load waits for the first and gets the same pair,
-// instead of presenting a token the API is rotating (security-auth.md "When the client
-// refreshes"). An entry lives only while its call is in flight, so a later caller with the
-// old token gets the API's answer, never a kept pair. The map is touched only on the event
-// loop; across panel processes the API's 30 s reuse window answers.
+// instead of presenting a token the API is rotating (docs/project/flows/refresh.md step 4).
+// An entry lives only while its call is in flight, so a later caller with the old token
+// gets the API's answer, never a kept pair. The map is touched only on the event loop;
+// across panel processes the API's 30 s reuse window answers (M-AUTH-04).
 export function singleFlight(rotate: Rotate): Rotate {
   const inFlight = new Map<string, Promise<RefreshOutcome>>();
   return (refreshToken, clientIp) => {

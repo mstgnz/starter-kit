@@ -13,7 +13,7 @@ import { fullLoad } from '@/lib/navigation';
 const schema = z.object({ email: requiredText, password: requiredSecret });
 
 // target is where to go after sign-in. It is sanitized here as well as on the page, so the
-// form stays safe wherever it is rendered (security.md §1).
+// form stays safe wherever it is rendered (R-SECURITY-08).
 export default function LoginForm({ target }: { target: string }) {
   const t = useTranslations('login');
   const locale = useLocale();

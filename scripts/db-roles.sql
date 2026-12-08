@@ -1,4 +1,4 @@
--- db-roles.sql: the three login roles of the starter database (database.md §12).
+-- db-roles.sql: the three login roles of the starter database (R-SECURITY-20).
 --
 --   starter_writer  owns the schema; runs migrations. Credentials stay with the owner.
 --   starter_app     the API: DML on tables, USAGE and SELECT on sequences, no DDL.

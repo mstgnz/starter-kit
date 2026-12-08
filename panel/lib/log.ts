@@ -1,7 +1,7 @@
 type Attrs = Record<string, string | number | boolean | null>;
 
 // logEvent writes one JSON line to the server log. Callers never pass a token, a password
-// or a cookie value (security.md §14).
+// or a cookie value (R-SECURITY-12).
 export function logEvent(level: 'warn' | 'error', event: string, attrs: Attrs = {}): void {
   const line = JSON.stringify({ time: new Date().toISOString(), level, event, ...attrs });
   if (level === 'error') {

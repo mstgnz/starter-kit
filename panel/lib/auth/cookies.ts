@@ -1,9 +1,9 @@
 import type { Session } from '@/lib/api/types';
 import { accessClaims } from './token';
 
-// Tokens live only in these httpOnly cookies; no token reaches JavaScript
-// (security-auth.md "Token storage"). The refresh cookie's path holds the refresh and
-// logout routes only, so no other request carries it.
+// Tokens live only in these httpOnly cookies; no token reaches JavaScript (R-SECURITY-06).
+// The refresh cookie's path holds the refresh and logout routes only, so no other request
+// carries it.
 export const ACCESS_COOKIE = 'session_at';
 export const REFRESH_COOKIE = 'session_rt';
 export const REFRESH_COOKIE_PATH = '/api/auth/session';

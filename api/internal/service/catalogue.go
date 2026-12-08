@@ -24,7 +24,7 @@ var Catalogue = []grantz.Permission{
 }
 
 // PrivilegedPermissions mark a staff session: a user who holds any of them, or a
-// superuser, gets the 12-hour absolute session (security-auth.md §3).
+// superuser, gets the 12-hour absolute session (M-AUTH-05).
 var PrivilegedPermissions = []string{domain.PermUsersInvite, domain.PermUsersUpdate, domain.PermUsersAssignRoles}
 
 // DefaultRoles are seeded once, into an empty grantz_roles.

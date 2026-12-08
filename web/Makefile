@@ -24,7 +24,7 @@ test:
 build:
 	npm run build
 
-# Fails on a high or critical advisory in a dependency the image ships (security.md §10).
+# Fails on a high or critical advisory in a dependency the image ships.
 audit:
 	npm audit --omit=dev --audit-level=high
 

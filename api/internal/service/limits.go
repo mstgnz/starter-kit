@@ -9,7 +9,7 @@ import (
 
 // Rate limit names. The IP limits are applied per route by the router; the keyed ones by
 // the services, which know the email, the family, the caller or the invited address
-// (security.md §8).
+// (R-SECURITY-03).
 const (
 	LimitLoginIP       = "login_ip"
 	LimitLoginEmail    = "login_email"

@@ -99,7 +99,7 @@ func (s *Store) CanCreateInPublic(ctx context.Context) (bool, error) {
 }
 
 // inTx runs fn in one transaction, rolling back on an error and on a panic. It is the
-// only place that begins a transaction (security.md §15).
+// only place that begins a transaction.
 func (s *Store) inTx(ctx context.Context, fn func(tx *sqlx.Tx) error) (err error) {
 	tx, err := s.db.BeginTxx(ctx, nil)
 	if err != nil {

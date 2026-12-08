@@ -1,8 +1,9 @@
 # The export layer
 
 Turns a standard-shaped markdown document into a PDF or a DOCX. The authoring
-rules that make a document survive the trip are in [../export.md](../export.md);
-this file is about the machinery.
+rules that make a document survive the trip are in export.md, which stays with
+the documentation standard and is not copied into a project; this file is about
+the machinery.
 
 | File | What it is |
 |---|---|

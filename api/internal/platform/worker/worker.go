@@ -1,6 +1,6 @@
 // Package worker runs background tasks on a bounded pool: bounded concurrency, a bounded
 // queue, a fresh context with a timeout per task, a panic handler, and a drain on
-// shutdown (security.md §16).
+// shutdown.
 package worker
 
 import (

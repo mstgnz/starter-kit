@@ -1,6 +1,6 @@
-// Headers proxy.ts puts on every response it handles (security.md §2, §5). HSTS carries
-// no preload: the kit cannot know that every subdomain of a project's domain serves
-// HTTPS, and a preload entry is hard to take back.
+// Headers proxy.ts puts on every response it handles (R-SECURITY-09, R-SECURITY-10,
+// R-SECURITY-11). HSTS carries no preload: the kit cannot know that every subdomain of a
+// project's domain serves HTTPS, and a preload entry is hard to take back.
 
 // The request header proxy.ts sets to the page's path and query, so a server guard can
 // send the user back there after sign-in. Its value is sanitized before any redirect.

@@ -26,7 +26,8 @@ const (
 	SMTPTLSImplicit = "tls"
 )
 
-// MinLogRetentionDays is the floor for security events (security.md §14).
+// MinLogRetentionDays is the floor for LOG_RETENTION_DAYS: kept logs, security events
+// included, stay at least this many days (docs/project/charter.md §6).
 const MinLogRetentionDays = 90
 
 // DB is the connection pool and the session timeouts sent as startup parameters.
@@ -164,7 +165,7 @@ func (c Config) validate() []error {
 }
 
 // Summary is the boot log line: values that are not secret, and presence only for the
-// ones that are (security.md §11).
+// ones that are (R-SECURITY-12).
 func (c Config) Summary() []slog.Attr {
 	return []slog.Attr{
 		slog.String("env", c.Env),

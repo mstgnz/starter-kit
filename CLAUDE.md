@@ -69,5 +69,5 @@ change, and `make docs-check` runs before the commit message.
 
 ## Status
 
-v2 is built on the `v2` branch and is headed for the `v2.0.0` release; open decisions are in
+`v2.0.0` is released from `main`; open decisions are in
 [open questions](docs/project/open-questions.md).

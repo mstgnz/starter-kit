@@ -17,7 +17,7 @@ import (
 	"github.com/mstgnz/starter-kit/api/internal/platform/validate"
 )
 
-// Session lifetimes (security-auth.md §3).
+// Session lifetimes (M-AUTH-04, M-AUTH-05) and the bcrypt cost (R-SECURITY-18).
 const (
 	RefreshIdleTTL         = 30 * 24 * time.Hour
 	RefreshAbsoluteTTL     = 90 * 24 * time.Hour

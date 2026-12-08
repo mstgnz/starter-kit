@@ -241,7 +241,7 @@ func TestInviteSuperuser_SendsSynchronously(t *testing.T) {
 	}
 }
 
-// Role target guard: target below me, myself, and above me (security.md §4).
+// Role target guard: target below me, myself, and above me (M-USERS-01, M-USERS-02).
 func TestUpdate_TargetGuard(t *testing.T) {
 	e := newEnv(t)
 	ctx := context.Background()

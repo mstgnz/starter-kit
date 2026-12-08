@@ -3,7 +3,7 @@ import { localeOfPath, type Locale } from '@/i18n/routing';
 const MAX_REDIRECT_LENGTH = 2048;
 
 // sanitizeRedirect returns value when it is a same-origin path, otherwise fallback
-// (security.md §1). It refuses a value that does not start with one '/', one whose second
+// (R-SECURITY-08). It refuses a value that does not start with one '/', one whose second
 // character is '/' or '\' (a protocol-relative URL), and any control character.
 export function sanitizeRedirect(value: unknown, fallback: string): string {
   if (typeof value !== 'string' || value.length === 0 || value.length > MAX_REDIRECT_LENGTH) {

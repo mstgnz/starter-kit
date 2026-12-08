@@ -1,4 +1,4 @@
-// Package accesstoken signs and verifies the 15-minute access JWT (security-auth.md §3):
+// Package accesstoken signs and verifies the 15-minute access JWT (R-SECURITY-17):
 // HS256 pinned, iss, aud and exp required, iat in microseconds.
 package accesstoken
 

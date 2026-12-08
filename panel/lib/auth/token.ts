@@ -15,8 +15,8 @@ export function accessClaims(token: string): { iat: number; exp: number } | null
   }
 }
 
-// Under this many seconds left, a proxied response asks the browser to refresh
-// (security-auth.md "When the client refreshes").
+// Under this many seconds left, a proxied response asks the browser to refresh before the
+// token expires (docs/project/flows/refresh.md step 1).
 export const REFRESH_SOON_SECONDS = 60;
 
 export function expiresSoon(token: string, nowMs: number): boolean {

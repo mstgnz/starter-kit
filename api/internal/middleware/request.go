@@ -37,7 +37,7 @@ func ClientIP(res clientip.Resolver) func(http.Handler) http.Handler {
 
 // PanicLogger keeps a panic and its stack, then panics again for chi's Recoverer to write
 // the 500. It must be mounted INSIDE Recoverer, after it in r.Use order; a test pins that
-// (security.md §16).
+// (R-SECURITY-15).
 func PanicLogger(log eventLog) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

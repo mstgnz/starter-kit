@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// MaxBodyBytes caps every JSON request body (security.md §7).
+// MaxBodyBytes caps every JSON request body (R-SECURITY-19).
 const MaxBodyBytes = 1 << 20
 
 // Lang codes of the transport: the ones any route can answer with. Business codes live

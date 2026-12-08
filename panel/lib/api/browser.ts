@@ -37,7 +37,7 @@ async function unwrap<T>(res: Response): Promise<T> {
 
 export function createBrowserApi(deps: BrowserDeps) {
   // One refresh in flight per page; every request that meets a 401 waits for it and
-  // retries once (security-auth.md "When the client refreshes").
+  // retries once (F-REFRESH-03).
   let refreshing: Promise<RefreshResult> | null = null;
   let signingOut = false;
 

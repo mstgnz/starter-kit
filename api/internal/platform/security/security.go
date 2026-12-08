@@ -1,5 +1,5 @@
 // Package security holds the constant-time comparisons and the opaque token helpers, so
-// every call site uses the same primitives (security.md §16).
+// every call site uses the same primitives (the tokens: R-SECURITY-18).
 package security
 
 import (

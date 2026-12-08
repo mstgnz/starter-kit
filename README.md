@@ -15,7 +15,7 @@ Version 1, an Angular panel and a templ site, stays reachable at the tag `v1.5.1
 
 | | |
 |---|---|
-| Stage | building: v2 on the `v2` branch, headed for `v2.0.0` |
+| Stage | released: `v2.0.0`, on `main` |
 | Owner | the repository maintainer |
 | Production | not deployed: each project deploys its own copy |
 | Last reviewed | 2026-12-07 |

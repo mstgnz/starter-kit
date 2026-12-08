@@ -1,8 +1,8 @@
-// Headers proxy.ts puts on every response it handles (security.md §2, §5). A copy of the
-// panel's builder with two differences: a public site's outbound links keep the origin as
-// referrer, and only a site that is not indexed sends noindex. HSTS carries no preload: the
-// kit cannot know that every subdomain of a project's domain serves HTTPS, and a preload
-// entry is hard to take back.
+// Headers proxy.ts puts on every response it handles (R-SECURITY-09, R-SECURITY-10,
+// R-SECURITY-11). A copy of the panel's builder with two differences: a public site's
+// outbound links keep the origin as referrer, and only a site that is not indexed sends
+// noindex. HSTS carries no preload: the kit cannot know that every subdomain of a
+// project's domain serves HTTPS, and a preload entry is hard to take back.
 
 export function securityHeaders(opts: { secure: boolean; indexable: boolean }): Record<string, string> {
   const headers: Record<string, string> = {
