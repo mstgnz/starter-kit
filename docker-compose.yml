@@ -41,7 +41,7 @@ services:
         condition: service_healthy
 
   mailpit:
-    image: axllent/mailpit:v1.34.1
+    image: axllent/mailpit:v1.35.0
     # The web UI; SMTP on 1025 stays inside the compose network.
     ports:
       - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
