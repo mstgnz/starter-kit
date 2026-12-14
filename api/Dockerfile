@@ -1,5 +1,5 @@
 # Same Go version as the go.mod go line and CI; the three move together.
-FROM golang:1.27.4-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 WORKDIR /src
 COPY go.mod go.sum ./
