@@ -1,11 +1,11 @@
 # Same Node version as the repository's .nvmrc, which CI reads; they move together. No
 # tests here: make check runs the gate before this build. There is no public/ folder to copy.
-FROM node:26.14.0-alpine AS deps
+FROM node:26.15.1-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 
-FROM node:26.14.0-alpine AS build
+FROM node:26.15.1-alpine AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
@@ -15,7 +15,7 @@ RUN npm run build
 # The standalone server only, owned by root and run as the unprivileged node user, so the
 # process cannot change its own code. Configuration comes from the environment at start
 # (src/lib/config.ts); nothing is baked in.
-FROM node:26.14.0-alpine
+FROM node:26.15.1-alpine
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
